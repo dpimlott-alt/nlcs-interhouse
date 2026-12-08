@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NLCS Interhouse Form Competition</title>
+  <style>
+    :root {
+      --navy: #0A066F;
+      --royal: #0064DE;
+      --burgundy: #4D1E1E;
+      --ice-blue: #E8F1FD;
+      --soft-rose: #F7EDED;
+      --soft-sand: #F2F4F8;
+      --white: #FFFFFF;
+      --border: #D9E2EC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: transparent;
+      color: var(--navy);
+      padding: 12px;
+      line-height: 1.4;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--navy);
+      color: var(--white);
+      padding: 12px 18px;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ice-blue);
+    }
+
+    select {
+      background: var(--white);
+      color: var(--navy);
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .card-wrapper {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      padding: 16px;
+    }
+
+    .spotlights-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 850px) {
+      .spotlights-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .spotlights-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .spotlight-card {
+      border-radius: 8px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid rgba(10, 6, 111, 0.08);
+    }
+
+    .spotlight-card.blue {
+      background: var(--ice-blue);
+      color: var(--navy);
+    }
+
+    .spotlight-card.blue .card-value {
+      color: var(--royal);
+    }
+
+    .spotlight-card.rose {
+      background: var(--soft-rose);
+      color: var(--burgundy);
+    }
+
+    .card-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      opacity: 0.85;
+    }
+
+    .card-value {
+      font-size: 15px;
+      font-weight: 700;
+      word-wrap: break-word;
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      background: var(--soft-sand);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 11px 14px;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .center { text-align: center; }
+    .right { text-align: right; }
+
+    .crest {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .total-cell {
+      font-weight: 800;
+      color: var(--navy);
+      background: var(--ice-blue);
+    }
+
+    tr.qualified {
+      background: var(--ice-blue);
+      color: var(--royal);
+    }
+
+    tr.qualified td.form-name {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    tr.eliminated {
+      background: var(--soft-rose);
+      color: var(--burgundy);
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .qualified .status-pill {
+      background: var(--royal);
+      color: var(--white);
+    }
+
+    .eliminated .status-pill {
+      background: var(--burgundy);
+      color: var(--white);
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="app">
+    <div class="loading">Loading NLCS Interhouse Standings...</div>
+  </div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxgrwyvF9X8Mo8zxtFLgwHwbOEpDuOUTYx365MRG6ZVrFANnFBE_Oozj_GDboi8W4x1/exec';
+    let dashboardData = null;
+
+    function init() {
+      fetch(API_URL)
+        .then(res => {
+          if (!res.ok) throw new Error('Network response was not ok');
+          return res.json();
+        })
+        .then(renderDashboard)
+        .catch(err => {
+          document.getElementById('app').innerHTML =
+            '<div class="loading">Unable to load standings: ' + err.message + '</div>';
+        });
+    }
+
+    function renderDashboard(data) {
+      dashboardData = data;
+      const app = document.getElementById('app');
+
+      const optionsHtml = data.spotlights
+        .map(s => `<option value="${escapeHtml(s.round)}" ${s.round === 'CURRENT' ? 'selected' : ''}>${escapeHtml(s.round)}</option>`)
+        .join('');
+
+      app.innerHTML = `
+        <!-- 1. WEEKLY SPOTLIGHTS -->
+        <section>
+          <div class="section-header">
+            <span class="section-title">Weekly Spotlights</span>
+            <div class="filter-group">
+              <label for="roundSelect">Round:</label>
+              <select id="roundSelect" onchange="updateSpotlights(this.value)">
+                ${optionsHtml}
+              </select>
+            </div>
+          </div>
+          <div class="card-wrapper">
+            <div class="spotlights-grid" id="spotlightsGrid"></div>
+          </div>
+        </section>
+
+        <!-- 2. HOUSE SHIELD STANDINGS -->
+        <section>
+          <div class="section-header">
+            <span class="section-title">Overall House Shield Standings</span>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th class="center">Rank</th>
+                  <th class="center">Crest</th>
+                  <th>House</th>
+                  <th class="right">Wk 1 Open</th>
+                  <th class="right">Wk 2 R32</th>
+                  <th class="right">Wk 3 R16</th>
+                  <th class="right">Wk 4 QF</th>
+                  <th class="right">Wk 4 SF</th>
+                  <th class="right">Wk 5 Final</th>
+                  <th class="right">Total Points</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${data.houseStandings.map(h => `
+                  <tr>
+                    <td class="center"><span class="rank-badge">${h.rank}</span></td>
+                    <td class="center"><img class="crest" src="${escapeHtml(h.logo)}" alt="${escapeHtml(h.house)}"></td>
+                    <td><strong>${escapeHtml(h.house)}</strong></td>
+                    <td class="right">${escapeHtml(h.wk1)}</td>
+                    <td class="right">${escapeHtml(h.wk2)}</td>
+                    <td class="right">${escapeHtml(h.wk3)}</td>
+                    <td class="right">${escapeHtml(h.wk4qf)}</td>
+                    <td class="right">${escapeHtml(h.wk4sf)}</td>
+                    <td class="right">${escapeHtml(h.wk5final)}</td>
+                    <td class="right total-cell">${escapeHtml(h.total)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. WEEK 1 QUALIFYING & SEEDING -->
+        <section>
+          <div class="section-header">
+            <span class="section-title">Week 1 Qualifying & Seeding (Top 32 Advance)</span>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th class="center">Seed</th>
+                  <th class="center">Crest</th>
+                  <th>Form</th>
+                  <th>House</th>
+                  <th class="right">Wk 1 Positives</th>
+                  <th class="center">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${data.qualifying.map(q => {
+                  const rowClass = q.seed <= 32 ? 'qualified' : 'eliminated';
+                  return `
+                    <tr class="${rowClass}">
+                      <td class="center"><strong>#${q.seed}</strong></td>
+                      <td class="center"><img class="crest" src="${escapeHtml(q.logo)}" alt="${escapeHtml(q.house)}"></td>
+                      <td class="form-name">${escapeHtml(q.form)}</td>
+                      <td>${escapeHtml(q.house)}</td>
+                      <td class="right"><strong>${escapeHtml(q.positives)}</strong></td>
+                      <td class="center"><span class="status-pill">${escapeHtml(q.status)}</span></td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+
+      updateSpotlights('CURRENT');
+    }
+
+    function updateSpotlights(selectedRound) {
+      const match = dashboardData.spotlights.find(s => s.round === selectedRound) || dashboardData.spotlights[0];
+      const grid = document.getElementById('spotlightsGrid');
+      if (!match || !grid) return;
+
+      grid.innerHTML = `
+        <div class="spotlight-card blue">
+          <div class="card-label">Highest Scoring Form</div>
+          <div class="card-value">${escapeHtml(match.highestForm)}</div>
+        </div>
+        <div class="spotlight-card blue">
+          <div class="card-label">Highest Individual Scorer</div>
+          <div class="card-value">${escapeHtml(match.highestScorer)}</div>
+        </div>
+        <div class="spotlight-card rose">
+          <div class="card-label">Biggest Upset</div>
+          <div class="card-value">${escapeHtml(match.biggestUpset)}</div>
+        </div>
+        <div class="spotlight-card rose">
+          <div class="card-label">Closest Match</div>
+          <div class="card-value">${escapeHtml(match.closestMatch)}</div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
